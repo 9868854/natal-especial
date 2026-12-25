@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082c29">
+<title>Uma mensagem especial de Natal 🎄</title>
+<style>
+:root{--red:#a51f2b;--gold:#f4d27a;--green:#0d4639}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#061b2c,#0b382f 65%,#061b2c);color:#fff;font-family:Georgia,serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#fff,transparent),radial-gradient(3px 3px at 220px 120px,#fff,transparent);background-size:260px 180px;opacity:.6;animation:snow 12s linear infinite}
+@keyframes snow{from{background-position:0 -180px}to{background-position:0 180px}}
+main{width:min(100% - 24px,760px);margin:0 auto;padding:26px 0 42px;position:relative;z-index:1;text-align:center}
+.kicker{font:12px Arial,sans-serif;letter-spacing:.22em;color:var(--gold)}
+h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1.05;color:#fff0c5;text-shadow:0 3px 18px #f3b53c66;margin:14px 0}
+.lead{font:16px/1.6 Arial,sans-serif;color:#e6f5ef;max-width:520px;margin:0 auto 20px}
+.hero{width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:22px;border:2px solid #e6c36c;box-shadow:0 16px 45px #0008}
+.panel{background:#fffaf0;color:#2c2a22;border-radius:22px;padding:22px 18px;margin:22px auto;box-shadow:0 16px 45px #0007}
+label{display:block;text-align:left;font:bold 14px Arial,sans-serif;margin:0 0 9px}
+input{width:100%;padding:15px;border:1px solid #d4bd88;border-radius:12px;font-size:17px}
+button,.share a{border:0;border-radius:12px;padding:14px 16px;font:bold 15px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{width:100%;margin-top:12px;background:linear-gradient(110deg,#9e1827,#d74736);color:white}
+#result{display:none;margin-top:22px;background:#fff4d9;border:1px solid #d7b765;border-radius:18px;padding:22px 18px;line-height:1.75;text-align:left;animation:reveal .7s ease both}
+#result h2{text-align:center;color:#a51f2b;font-size:27px;margin:0 0 14px}
+#result p{font-size:17px}
+.closing{text-align:center;font-weight:bold;color:#a51f2b;font-size:19px}
+.share-title{text-align:center;color:#245343;font:bold 14px Arial,sans-serif;margin:20px 0 12px}
+.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.share button,.share a{width:100%;font-size:14px;color:#fff}
+.wa{background:#168b50}.tg{background:#168ac4}.native{background:#7c4ab0}.copy{background:#344054}.fb{background:#2362b7}
+.note{font:12px/1.5 Arial,sans-serif;color:#e1eee8;margin-top:18px}
+footer{font:12px Arial,sans-serif;color:#d6e7de;margin-top:22px}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:430px){.share{grid-template-columns:1fr 1fr}.hero{max-height:300px}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+<div class="kicker">❄️ UM PRESENTE DE NATAL PARA VOCÊ ❄️</div>
+<h1>Uma mensagem especial! 🎄</h1>
+<p class="lead">Digite seu nome e descubra uma mensagem escolhida especialmente para aquecer seu coração.</p>
+<img id="hero" class="hero" src="assets/natal-santa-arvore.png" alt="Papai Noel, árvore de Natal e cenário nevado">
+<section class="panel">
+<form id="form">
+<label for="name">Como você se chama?</label>
+<input id="name" maxlength="40" placeholder="Digite seu nome" autocomplete="given-name" required>
+<button class="primary" type="submit">🎁 Abrir minha mensagem</button>
+</form>
+<section id="result" aria-live="polite">
+<h2 id="greeting"></h2>
+<p id="body"></p>
+<p id="body2"></p>
+<p class="closing" id="closing"></p>
+<div class="share-title">💌 COMPARTILHE ESSE CARINHO</div>
+<div class="share">
+<button class="wa" id="whatsapp">WhatsApp</button>
+<button class="tg" id="telegram">Telegram</button>
+<button class="fb" id="facebook">Facebook</button>
+<button class="native" id="more">Compartilhar</button>
+<button class="copy" id="copy" style="grid-column:1/-1">Copiar mensagem e link</button>
+</div>
+<p class="note">Ao compartilhar, você envia o link desta página e o texto da mensagem. Quem abrir poderá sortear a própria mensagem.</p>
+</section>
+</section>
+<footer>Que a magia do Natal leve amor, esperança e alegria até você. ❤️</footer>
+</main>
+<script>
+const messages = [["Um Natal cheio de luz", "Que a esperança encontre espaço no seu coração, que a alegria visite seus dias e que você nunca se esqueça do bem que pode espalhar pelo mundo.", "Você merece um Natal cheio de carinho e paz. 🎄"], ["Um presente em forma de palavras", "Que cada luz desta época lembre você de que sempre existe beleza nos recomeços. Sua presença importa e seu jeito de ser faz diferença.", "Que seu Natal seja tão especial quanto você! ❤️"], ["Um abraço de Natal", "Mesmo que o ano tenha sido desafiador, que esta noite traga serenidade, bons encontros e força para continuar acreditando em dias melhores.", "Receba um abraço apertado e os melhores desejos. 🤗"], ["Uma estrela para iluminar seu caminho", "Que nunca faltem motivos para sorrir, pessoas sinceras ao seu lado e coragem para realizar os sonhos que fazem seus olhos brilharem.", "Que a magia do Natal acompanhe você! ✨"], ["Um desejo especial", "Que você encontre felicidade nas coisas simples, amor nos gestos verdadeiros e paz para seguir seu caminho no seu próprio tempo.", "Você merece coisas lindas. Feliz Natal! 🌟"], ["Que a esperança renasça", "Que o Natal renove suas forças e transforme pequenos momentos em lembranças preciosas. Não subestime a luz que existe em você.", "Que seu coração fique quentinho de alegria. ❤️"], ["Uma mensagem com carinho", "Você é uma pessoa única. Que nunca faltem oportunidades de crescer, pessoas que valorizem sua companhia e razões para agradecer.", "Um Natal doce, leve e cheio de amor! 🎁"], ["Para guardar no coração", "Que os desafios virem aprendizado, que os sonhos encontrem caminhos e que a bondade esteja presente em cada passo seu.", "Boas festas e um lindo recomeço! 🎅"], ["A magia está nos detalhes", "Um sorriso, uma conversa, um abraço: às vezes os maiores presentes não vêm embrulhados. Que você receba muitos desses presentes hoje.", "Que seu Natal seja inesquecível! ❄️"], ["Um novo capítulo", "Que esta época traga descanso para sua mente, esperança para seus planos e amor para aquecer os dias que virão.", "Você merece um futuro cheio de possibilidades. 💫"], ["Uma luz especial", "Nunca se esqueça de que sua história tem valor. Continue aprendendo, sonhando e espalhando gentileza por onde passar.", "Que a paz do Natal esteja com você! 🕯️"], ["Desejo de coração", "Que a vida surpreenda você com boas notícias, encontros especiais e motivos sinceros para sorrir. Que nunca falte fé no amanhã.", "Feliz Natal, com todo carinho! 🎄"]];
+const pictures = ["assets/natal-santa-arvore.png","assets/natal-vila-neve.png"];
+const chosenPicture = pictures[Math.floor(Math.random()*pictures.length)];
+document.getElementById("hero").src = chosenPicture;
+
+let currentText = "";
+function shareUrl(){return window.location.href.split("#")[0]}
+function shareText(){return currentText + "\n\nReceba sua própria mensagem de Natal: " + shareUrl()}
+document.getElementById("form").addEventListener("submit", function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value.trim();
+ if(!name)return;
+ const m=messages[Math.floor(Math.random()*messages.length)];
+ document.getElementById("greeting").textContent="Feliz Natal, "+name+"! ❤️";
+ document.getElementById("body").textContent=name+", "+m[1];
+ document.getElementById("body2").textContent="Que este Natal traga paz ao seu coração, luz aos seus caminhos e momentos que virem lembranças felizes.";
+ document.getElementById("closing").textContent=m[2];
+ currentText="🎄 "+m[0]+"\n\n"+name+", "+m[1]+"\n\n"+m[2];
+ const result=document.getElementById("result");result.style.display="block";result.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("whatsapp").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(shareText()),"_blank","noopener");
+document.getElementById("telegram").onclick=()=>window.open("https://t.me/share/url?url="+encodeURIComponent(shareUrl())+"&text="+encodeURIComponent(currentText),"_blank","noopener");
+document.getElementById("facebook").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(shareUrl()),"_blank","noopener");
+document.getElementById("more").onclick=async()=>{
+ const data={title:"Uma mensagem especial de Natal",text:currentText,url:shareUrl()};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else{window.open("mailto:?subject="+encodeURIComponent(data.title)+"&body="+encodeURIComponent(shareText()),"_self")}
+};
+document.getElementById("copy").onclick=async()=>{
+ const text=shareText();
+ try{await navigator.clipboard.writeText(text);alert("Mensagem e link copiados! Agora é só colar onde quiser.")}
+ catch(e){window.prompt("Copie sua mensagem:",text)}
+};
+</script>
+</body>
+</html>
